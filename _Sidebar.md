@@ -13,3 +13,7 @@
 * [Order Service](./subsystems-07-order-service)
 * [Order Worker](./subsystems-08-order-worker)
 * [Tyres Service](./subsystems-09-tyres-service)
+
+### How It Works
+
+* [Application Configuration](./how-it-works-application-configuration)

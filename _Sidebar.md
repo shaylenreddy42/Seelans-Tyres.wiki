@@ -19,3 +19,4 @@
 * [Application Configuration](./how-it-works-application-configuration)
 * [Ocelot](./how-it-works-ocelot)
 * [Authentication](./how-it-works-authentication)
+* [Token Exchange](./how-it-works-token-exchange)

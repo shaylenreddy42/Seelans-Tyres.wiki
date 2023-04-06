@@ -94,7 +94,9 @@ Here's a sample route that's been configured [after substitution]
 }
 ```
 
-Don't worry too much about the `AuthenticationOptions` and the `DelegatingHandlers`, these will be discussed in a later wiki page dedicated to how token exchange works
+`DelegatingHandlers` is explained along with how token exchange works [here](./how-it-works-token-exchange)
+
+Don't worry too much about the `AuthenticationOptions`, it'll be discussed in a later wiki page dedicated to JWT authentication
 
 ## Example 
 

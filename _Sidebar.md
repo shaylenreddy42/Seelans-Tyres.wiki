@@ -21,3 +21,4 @@
 * [Authentication](./how-it-works-authentication)
 * [Token Exchange](./how-it-works-token-exchange)
 * [JWT Authentication](./how-it-works-jwt-authentication)
+* [Authorization](./how-it-works-authorization)

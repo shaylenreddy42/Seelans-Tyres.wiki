@@ -187,3 +187,5 @@ sequenceDiagram
 ```
 
 This diagram skips over JWT authentication due to it not contributing to how the token exchange flow works
+
+NOTE: A token sample for the exchanged token is provided along with how jwt authentication works [here](./how-it-works-jwt-authentication)

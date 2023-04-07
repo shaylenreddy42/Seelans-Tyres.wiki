@@ -254,6 +254,8 @@ sequenceDiagram
 
 There's much MUCH more going on under the hood to make it all work, and to be honest, this wiki page can become a mini-textbook if I explained it all in detail, and I'd definitely butcher some of the explanation too 😂
 
+NOTE: Token samples are provided along with how jwt authentication works [here](./how-it-works-jwt-authentication)
+
 ## How Access Tokens Are Sent Downstream
 
 The code to manage access tokens is in Program.cs

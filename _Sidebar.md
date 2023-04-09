@@ -23,3 +23,4 @@
 * [JWT Authentication](./how-it-works-jwt-authentication)
 * [Authorization](./how-it-works-authorization)
 * [Health Checks](./how-it-works-health-checks)
+* [The System-Degraded State](./how-it-works-system-degraded)

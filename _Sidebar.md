@@ -24,4 +24,5 @@
 * [Authorization](./how-it-works-authorization)
 * [Health Checks](./how-it-works-health-checks)
 * [The System-Degraded State](./how-it-works-system-degraded)
+* [Channels](./how-it-works-channels)
 * [Messaging](./how-it-works-messaging)

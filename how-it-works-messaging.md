@@ -197,7 +197,7 @@ The other properties are self-explanatory
 
 The `IMessagePublisher` isn't used directly, in order to publish messages, the `PublishUpdateChannel` needs to be injected into the client code [where the update is formed]
 
-Here's a sample of its usage
+Here's a sample of its usage, same sample from the wiki page on [Channels](./how-it-works-channels)
 
 ```csharp
 var baseMessage = new BaseMessage
@@ -210,8 +210,8 @@ var baseMessage = new BaseMessage
 };
 
 var configurationKeyForDestination = environment.IsDevelopment() is true
-                                    ? "RabbitMQ:Exchanges:UpdateAccount"
-                                    : "AzureServiceBus:Topics:UpdateAccount";
+                                   ? "RabbitMQ:Exchanges:UpdateAccount"
+                                   : "AzureServiceBus:Topics:UpdateAccount";
 
 await publishUpdateChannel.WriteToChannelAsync(baseMessage, configuration[configurationKeyForDestination]!);
 ```

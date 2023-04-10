@@ -6,7 +6,7 @@ However, breaking down the system into microservices, and the databases too invi
 
 There exists, however, a microservices anti-pattern of having the application split up, but the database is still one
 
-As to why it's an anti-pattern, is because microservices need to be completely autonomous, have it's own team maintaining each one, and having changes to it's database be non-breaking to the other parts of the system
+As to why it's an anti-pattern, is because microservices need to be completely autonomous, have its own team maintaining each one, and having changes to its database be non-breaking to the other parts of the system
 
 So, what's one solution for data-consistency across microservices ??
 

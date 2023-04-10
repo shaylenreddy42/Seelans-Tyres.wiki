@@ -28,7 +28,7 @@ Here's a sample of its usage in the health checks ui
         "OrderService": "http://$(Host):5012",
         "OrderWorker": "http://$(Host):5022",
         "TyresService": "http://$(Host):5013"
-    },
+    }
 }
 ```
 
@@ -47,7 +47,7 @@ This is how the configured values would look like when retrieved from configurat
         "OrderService": "http://localhost:5012",
         "OrderWorker": "http://localhost:5022",
         "TyresService": "http://localhost:5013"
-    },
+    }
 }
 ```
 
@@ -66,7 +66,7 @@ App settings will then be configured like this
         "OrderService": "http://host.docker.internal:5012",
         "OrderWorker": "http://host.docker.internal:5022",
         "TyresService": "http://host.docker.internal:5013"
-    },
+    }
 }
 ```
 

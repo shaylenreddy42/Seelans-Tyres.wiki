@@ -26,3 +26,4 @@
 * [The System-Degraded State](./how-it-works-system-degraded)
 * [Channels](./how-it-works-channels)
 * [Messaging](./how-it-works-messaging)
+* [Unpublished Updates Management](./how-it-works-unpublished-updates-management)

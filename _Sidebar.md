@@ -27,3 +27,7 @@
 * [Channels](./how-it-works-channels)
 * [Messaging](./how-it-works-messaging)
 * [Unpublished Updates Management](./how-it-works-unpublished-updates-management)
+
+### Azure DevOps
+
+* [Setup](./azure-devops-setup)

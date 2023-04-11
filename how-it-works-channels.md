@@ -52,19 +52,19 @@ Here's the method to write data through the channel
 
 ```csharp
 public async Task<bool> WriteToChannelAsync(BaseMessage message, string destination)
+{
+    while (await channel.Writer.WaitToWriteAsync())
     {
-        while (await channel.Writer.WaitToWriteAsync())
+        if (channel.Writer.TryWrite((message, destination)) is true)
         {
-            if (channel.Writer.TryWrite((message, destination)) is true)
-            {
-                logger.LogInformation("Channel => Update has been written to the channel for publishing");
+            logger.LogInformation("Channel => Update has been written to the channel for publishing");
 
-                return true;
-            }
+            return true;
         }
-
-        return false;
     }
+
+    return false;
+}
 ```
 
 As to why you have to wait to write, is because of the channel's capacity

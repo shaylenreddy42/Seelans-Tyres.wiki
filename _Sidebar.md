@@ -27,6 +27,7 @@
 * [Channels](./how-it-works-channels)
 * [Messaging](./how-it-works-messaging)
 * [Unpublished Updates Management](./how-it-works-unpublished-updates-management)
+* [Hybrid Encryption](./how-it-works-hybrid-encryption)
 
 ### Azure DevOps
 

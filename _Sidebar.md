@@ -32,3 +32,8 @@
 ### Azure DevOps
 
 * [Setup](./azure-devops-setup)
+
+### Additional Topics
+
+* [Sticking with IdentityServer4](./additional-topics-identityserver4)
+* [Ideas I Lost Motivation For](./additional-topics-lost-motivation)

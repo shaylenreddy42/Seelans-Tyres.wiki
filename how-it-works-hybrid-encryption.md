@@ -179,3 +179,8 @@ flowchart TD
 ```csharp
 var registerModel = await encryptedDataModel.DecryptAsync<RegisterModel>(signingCredentialStore, logger);
 ```
+
+## Additional Resources
+
+* [How Encryption Works](https://www.youtube.com/watch?v=h1qf_tBaXtg)
+  * John Savill did a video on encryption that includes this type of hybrid encryption, and its major flaw

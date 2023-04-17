@@ -29,6 +29,10 @@
 * [Unpublished Updates Management](./how-it-works-unpublished-updates-management)
 * [Hybrid Encryption](./how-it-works-hybrid-encryption)
 
+### Database
+
+* [Entity-Relationship Diagrams](./database-erds)
+
 ### Azure DevOps
 
 * [Setup](./azure-devops-setup)

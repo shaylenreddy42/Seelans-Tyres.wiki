@@ -466,9 +466,9 @@ I'll use a simple flowchart to illustrate this
 
 flowchart TD
     event[Event Received]
-    message[Base Message Extracted]
-    activity[New Activity Started]
-    tokenValidated[Access Token Validated]
+    message[Extract the Base Message]
+    activity[Start a New Activity]
+    tokenValidated[Validate the Access Token]
     valid{Token is Valid?}
     service[Invoke Update Service]
     complete[Mark as Complete]

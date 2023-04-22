@@ -4,7 +4,7 @@ Though Duende IdentityServer is free for dev, test and personal projects, I don'
 
 This project is almost completely fictitious
 
-Back in college when I told my father about this project, he took me to Seelan because they are friends, and Seelan and I too have history
+Back in college when I told my father about this project, he took me to Seelan because they were friends, and Seelan and I too have history
 
 He decided to help me out by being a totally fictitious client even though he had a website at the time and still does
 

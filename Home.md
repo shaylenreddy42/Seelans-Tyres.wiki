@@ -8,3 +8,25 @@ Here I go through the system and how it's built, broken down into the following 
 * A few topics that I thought would be important to discuss
 
 This wiki also utilizes [Mermaid Diagrams](https://mermaid.js.org/intro/) where necessary to provide a visual aid alongside certain topics for clarity
+
+## Project List
+
+| Name | TFM | Allocated Port |
+| :--: | :-: | :------------: |
+| SeelansTyres.Frontends.HealthChecksUI           | net7.0 | 5000 |
+| SeelansTyres.Frontends.Mvc                      | net7.0 | 5001 |
+| SeelansTyres.FunctionApps.SystemDegradedToggler | net7.0 | 7071 |
+| SeelansTyres.Gateways.MvcBff                    | net7.0 | 5050 |
+| SeelansTyres.Libraries.Shared                   | net6.0 | N/A  |
+| SeelansTyres.Data.AddressData                   | net7.0 | N/A  |
+| SeelansTyres.Models.AddressModels               | net7.0 | N/A  |
+| SeelansTyres.Services.AddressService            | net7.0 | 5011 |
+| SeelansTyres.Workers.AddressWorker              | net7.0 | 5021 |
+| SeelansTyres.Models.IdentityModels              | net6.0 | N/A  |
+| SeelansTyres.Services.IdentityService           | net6.0 | 5005 |
+| SeelansTyres.Data.OrderData                     | net7.0 | N/A  |
+| SeelansTyres.Models.OrderModels                 | net7.0 | N/A  |
+| SeelansTyres.Services.OrderService              | net7.0 | 5012 |
+| SeelansTyres.Workers.OrderWorker                | net7.0 | 5022 |
+| SeelansTyres.Models.TyresModels                 | net7.0 | N/A  |
+| SeelansTyres.Services.TyresService              | net7.0 | 5013 |

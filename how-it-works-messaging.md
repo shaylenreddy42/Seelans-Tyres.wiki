@@ -146,7 +146,7 @@ This is a little special and requires a dedicated wiki page on it, however, I'll
 First, the services are added to the services collection
 
 ```csharp
-if (builder.Environment.IsDevelopment() is true)
+if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddUnpublishedUpdatesManagement<RabbitMQPublisher>(
         databaseConnectionString: connectionString);
@@ -209,7 +209,7 @@ var baseMessage = new BaseMessage
     IdOfEntityToUpdate = id
 };
 
-var configurationKeyForDestination = environment.IsDevelopment() is true
+var configurationKeyForDestination = environment.IsDevelopment()
                                    ? "RabbitMQ:Exchanges:UpdateAccount"
                                    : "AzureServiceBus:Topics:UpdateAccount";
 
@@ -308,7 +308,7 @@ public async Task PublishMessageAsync(BaseMessage message, string destination)
 Consumers are registered as `Hosted Services` meaning that they run in the background
 
 ```csharp
-if (builder.Environment.IsDevelopment() is true)
+if (builder.Environment.IsDevelopment())
 {
     builder.Services.AddHostedService<UpdateAccountWorkerWithRabbitMQ>();
 }

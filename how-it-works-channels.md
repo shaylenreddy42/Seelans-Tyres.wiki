@@ -94,7 +94,7 @@ var baseMessage = new BaseMessage
     IdOfEntityToUpdate = id
 };
 
-var configurationKeyForDestination = environment.IsDevelopment() is true
+var configurationKeyForDestination = environment.IsDevelopment()
                                    ? "RabbitMQ:Exchanges:UpdateAccount"
                                    : "AzureServiceBus:Topics:UpdateAccount";
 

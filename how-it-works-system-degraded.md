@@ -53,7 +53,7 @@ The health check status needs to published to `Application Insights` and enabled
 
 ```csharp
 // Part of the AddCommonChecks()
-if (healthChecksModel.PublishHealthStatusToAppInsights is true)
+if (healthChecksModel.PublishHealthStatusToAppInsights)
 {
     healthChecks.AddApplicationInsightsPublisher();
 }
@@ -141,10 +141,8 @@ The system-assigned managed identity is used and lives for the lifetime of the A
 
 ```csharp
 // Slightly shortened for brevity
-[FunctionName("TurnItOn")]
-public static async Task<IActionResult> Run(
-    [HttpTrigger(AuthorizationLevel.Admin, "post", Route = null)] HttpRequest request,
-    ILogger logger)
+[Function("TurnItOn")]
+public async Task<HttpResponseData> Run([HttpTrigger(AuthorizationLevel.Admin, "post")] HttpRequestData request)
 {
     var appConfigurationUri = new Uri($"https://{GetEnvironmentVariable("AzureAppConfigName")}.azconfig.io");
 
@@ -158,7 +156,9 @@ public static async Task<IActionResult> Run(
 
     await configurationClient.SetConfigurationSettingAsync(systemDegradedConfigurationSetting);
 
-    return new OkResult();
+    var response = request.CreateResponse(HttpStatusCode.OK);
+
+    return response;
 }
 ```
 
@@ -167,7 +167,7 @@ public static async Task<IActionResult> Run(
 Though this code is part of the `WebConfigurationBuilder` used for all applications, after the `WebApplication` is built, it's only used for the Mvc Frontend
 
 ```csharp
-if (builder.Configuration.GetValue<bool>("AzureAppConfig:Enabled") is true)
+if (builder.Configuration.GetValue<bool>("AzureAppConfig:Enabled"))
 {
     // Adds Azure App Configuration support using 'SystemDegraded' as the sentinel key to enable configuration refresh
     // It only has 'SystemDegraded' to have it toggled on by a function app and override the state to inform users
@@ -190,7 +190,7 @@ This code provides an abstraction for using `Azure App Configuration`
 ```csharp
 public static WebApplication ConditionallyUseAzureAppConfiguration(this WebApplication app)
 {
-    if (app.Configuration.GetValue<bool>("AzureAppConfig:Enabled") is true)
+    if (app.Configuration.GetValue<bool>("AzureAppConfig:Enabled"))
     {
         app.UseAzureAppConfiguration();
     }

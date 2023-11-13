@@ -18,6 +18,7 @@ This wiki also utilizes [Mermaid Diagrams](https://mermaid.js.org/intro/) where 
 | SeelansTyres.FunctionApps.SystemDegradedToggler | net7.0 | 7071 |
 | SeelansTyres.Gateways.MvcBff                    | net7.0 | 5050 |
 | SeelansTyres.Libraries.Shared                   | net6.0 | N/A  |
+| ShaylenReddy42.UnpublishedUpdatesManagement     | net6.0 | N/A  |
 | SeelansTyres.Data.AddressData                   | net7.0 | N/A  |
 | SeelansTyres.Models.AddressModels               | net7.0 | N/A  |
 | SeelansTyres.Services.AddressService            | net7.0 | 5011 |

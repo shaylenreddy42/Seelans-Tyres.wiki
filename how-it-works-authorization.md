@@ -51,16 +51,14 @@ Here's the code in Program.cs that adds authorization and adds the policy
 ```csharp
 builder.Services.AddTransient<IAuthorizationHandler, CustomerIdFromClaimsMustMatchCustomerIdFromRouteHandler>();
 
-builder.Services.AddAuthorization(configure =>
-{
-    configure.AddPolicy("MustBeARegularCustomer", policy =>
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("MustBeARegularCustomer", policy =>
     {
         policy.RequireAuthenticatedUser();
         policy.RequireAssertion(context => context.User.IsInRole("Administrator") is false);
         policy.AddRequirements(
             new CustomerIdFromClaimsMustMatchCustomerIdFromRouteRequirement());
     });
-});
 ```
 
 It's built with one custom requirement `CustomerIdFromClaimsMustMatchCustomerIdFromRouteRequirement`

@@ -13,21 +13,21 @@ This wiki also utilizes [Mermaid Diagrams](https://mermaid.js.org/intro/) where 
 
 | Name | TFM | Allocated Port |
 | :--: | :-: | :------------: |
-| SeelansTyres.Frontends.HealthChecksUI           | net7.0 | 5000 |
-| SeelansTyres.Frontends.Mvc                      | net7.0 | 5001 |
-| SeelansTyres.FunctionApps.SystemDegradedToggler | net7.0 | 7071 |
-| SeelansTyres.Gateways.MvcBff                    | net7.0 | 5050 |
+| SeelansTyres.Frontends.HealthChecksUI           | net8.0 | 5000 |
+| SeelansTyres.Frontends.Mvc                      | net8.0 | 5001 |
+| SeelansTyres.FunctionApps.SystemDegradedToggler | net8.0 | 7071 |
+| SeelansTyres.Gateways.MvcBff                    | net8.0 | 5050 |
 | SeelansTyres.Libraries.Shared                   | net6.0 | N/A  |
 | ShaylenReddy42.UnpublishedUpdatesManagement     | net6.0 | N/A  |
-| SeelansTyres.Data.AddressData                   | net7.0 | N/A  |
-| SeelansTyres.Models.AddressModels               | net7.0 | N/A  |
-| SeelansTyres.Services.AddressService            | net7.0 | 5011 |
-| SeelansTyres.Workers.AddressWorker              | net7.0 | 5021 |
+| SeelansTyres.Data.AddressData                   | net8.0 | N/A  |
+| SeelansTyres.Models.AddressModels               | net8.0 | N/A  |
+| SeelansTyres.Services.AddressService            | net8.0 | 5011 |
+| SeelansTyres.Workers.AddressWorker              | net8.0 | 5021 |
 | SeelansTyres.Models.IdentityModels              | net6.0 | N/A  |
 | SeelansTyres.Services.IdentityService           | net6.0 | 5005 |
-| SeelansTyres.Data.OrderData                     | net7.0 | N/A  |
-| SeelansTyres.Models.OrderModels                 | net7.0 | N/A  |
-| SeelansTyres.Services.OrderService              | net7.0 | 5012 |
-| SeelansTyres.Workers.OrderWorker                | net7.0 | 5022 |
-| SeelansTyres.Models.TyresModels                 | net7.0 | N/A  |
-| SeelansTyres.Services.TyresService              | net7.0 | 5013 |
+| SeelansTyres.Data.OrderData                     | net8.0 | N/A  |
+| SeelansTyres.Models.OrderModels                 | net8.0 | N/A  |
+| SeelansTyres.Services.OrderService              | net8.0 | 5012 |
+| SeelansTyres.Workers.OrderWorker                | net8.0 | 5022 |
+| SeelansTyres.Models.TyresModels                 | net8.0 | N/A  |
+| SeelansTyres.Services.TyresService              | net8.0 | 5013 |

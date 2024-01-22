@@ -13,3 +13,5 @@ That being said, one can say that I did build this for another company since thi
 Any projects that I do build for the community moving forward would be completely fictitious, and then I can use Duende IdentityServer
 
 I haven't contacted Duende about this situation, but with me staying with IdentityServer4 means that this project has an expiration date, and that's when [hopefully] .NET 6 reaches end of support on November 12th, 2024, and not when .NET 7 reaches end of support, on May 14th, 2024
+
+Now that the solution is mostly on .NET 8, the expiration date IS when .NET 6 reaches end of support, but when that time comes, I'll try to deploy the identity solution as a self-contained app to a web app that's on .NET 8. If that works, then the project lives on

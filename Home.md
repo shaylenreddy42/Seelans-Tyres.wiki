@@ -32,4 +32,4 @@ This wiki also utilizes [Mermaid Diagrams](https://mermaid.js.org/intro/) where 
 | SeelansTyres.Models.TyresModels                 | Class Library                                | net8.0 | N/A  |
 | SeelansTyres.Services.TyresService              | ASP.NET Core Web API                         | net8.0 | 5013 |
 
-* **NOTE**: Though the IdentityService project looks like the `ASP.NET Core (Model-View-Controller)` project template, I honestly can't remember if that's true [it's been a while], but most probably I started with the `ASP.NET Core Empty` project template and built it up
+* **NOTE**: Though the IdentityService project looks like the `ASP.NET Core Web App (Model-View-Controller)` project template, I honestly can't remember if that's true [it's been a while], but most probably I started with the `ASP.NET Core Empty` project template and built it up

@@ -11,23 +11,25 @@ This wiki also utilizes [Mermaid Diagrams](https://mermaid.js.org/intro/) where 
 
 ## Project List
 
-| Name | TFM | Allocated Port |
-| :--: | :-: | :------------: |
-| SeelansTyres.Frontends.HealthChecksUI           | net8.0 | 5000 |
-| SeelansTyres.Frontends.Mvc                      | net8.0 | 5001 |
-| SeelansTyres.FunctionApps.SystemDegradedToggler | net8.0 | 7071 |
-| SeelansTyres.Gateways.MvcBff                    | net8.0 | 7050 |
-| SeelansTyres.Libraries.Shared                   | net6.0 | N/A  |
-| ShaylenReddy42.UnpublishedUpdatesManagement     | net6.0 | N/A  |
-| SeelansTyres.Data.AddressData                   | net8.0 | N/A  |
-| SeelansTyres.Models.AddressModels               | net8.0 | N/A  |
-| SeelansTyres.Services.AddressService            | net8.0 | 5011 |
-| SeelansTyres.Workers.AddressWorker              | net8.0 | 5021 |
-| SeelansTyres.Models.IdentityModels              | net6.0 | N/A  |
-| SeelansTyres.Services.IdentityService           | net6.0 | 5005 |
-| SeelansTyres.Data.OrderData                     | net8.0 | N/A  |
-| SeelansTyres.Models.OrderModels                 | net8.0 | N/A  |
-| SeelansTyres.Services.OrderService              | net8.0 | 5012 |
-| SeelansTyres.Workers.OrderWorker                | net8.0 | 5022 |
-| SeelansTyres.Models.TyresModels                 | net8.0 | N/A  |
-| SeelansTyres.Services.TyresService              | net8.0 | 5013 |
+| Name | Original Project Template | TFM | Allocated Port |
+| :--- | :------------------------ | :-- | :------------- |
+| SeelansTyres.Frontends.HealthChecksUI           | ASP.NET Core Empty                           | net8.0 | 5000 |
+| SeelansTyres.Frontends.Mvc                      | ASP.NET Core Web App (Model-View-Controller) | net8.0 | 5001 |
+| SeelansTyres.FunctionApps.SystemDegradedToggler | Azure Functions                              | net8.0 | 7071 |
+| SeelansTyres.Gateways.MvcBff                    | ASP.NET Core Empty                           | net8.0 | 7050 |
+| SeelansTyres.Libraries.Shared                   | Class Library                                | net6.0 | N/A  |
+| ShaylenReddy42.UnpublishedUpdatesManagement     | Class Library                                | net6.0 | N/A  |
+| SeelansTyres.Data.AddressData                   | Class Library                                | net8.0 | N/A  |
+| SeelansTyres.Models.AddressModels               | Class Library                                | net8.0 | N/A  |
+| SeelansTyres.Services.AddressService            | ASP.NET Core Web API                         | net8.0 | 5011 |
+| SeelansTyres.Workers.AddressWorker              | ASP.NET Core Empty                           | net8.0 | 5021 |
+| SeelansTyres.Models.IdentityModels              | Class Library                                | net6.0 | N/A  |
+| SeelansTyres.Services.IdentityService*          | ASP.NET Core Empty                           | net6.0 | 5005 |
+| SeelansTyres.Data.OrderData                     | Class Library                                | net8.0 | N/A  |
+| SeelansTyres.Models.OrderModels                 | Class Library                                | net8.0 | N/A  |
+| SeelansTyres.Services.OrderService              | ASP.NET Core Web API                         | net8.0 | 5012 |
+| SeelansTyres.Workers.OrderWorker                | ASP.NET Core Empty                           | net8.0 | 5022 |
+| SeelansTyres.Models.TyresModels                 | Class Library                                | net8.0 | N/A  |
+| SeelansTyres.Services.TyresService              | ASP.NET Core Web API                         | net8.0 | 5013 |
+
+* **NOTE**: Though the IdentityService project looks like the `ASP.NET Core (Model-View-Controller)` project template, I honestly can't remember if that's true [it's been a while], but most probably I started with the `ASP.NET Core Empty` project template and built it up

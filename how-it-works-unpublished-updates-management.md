@@ -81,18 +81,16 @@ public static IServiceCollection AddUnpublishedUpdatesManagement<TMessagePublish
     string databaseConnectionString) where TMessagePublisherImplementation : class, IMessagePublisher
 {
     services.AddDbContext<UnpublishedUpdateDbContext>(options =>
-        options.UseSqlServer(
-            databaseConnectionString,
-            options =>
-            {
-                options.MigrationsAssembly(typeof(UnpublishedUpdateDbContext).Assembly.GetName().Name);
-                options.EnableRetryOnFailure(maxRetryCount: 5);
-            }));
+        options.UseSqlServer(databaseConnectionString, sqlServerOptions =>
+        {
+            sqlServerOptions.MigrationsAssembly(typeof(UnpublishedUpdateDbContext).Assembly.GetName().Name);
+            sqlServerOptions.EnableRetryOnFailure(maxRetryCount: 5);
+        }));
 
     services.AddScoped<IUnpublishedUpdateRepository, UnpublishedUpdateRepository>();
 
     services.AddSingleton<IMessagePublisher, TMessagePublisherImplementation>();
-    
+
     services.AddSingleton<PublishUpdateChannel>();
     services.AddHostedService<PublishUpdateChannelReaderBackgroundService>();
     services.AddHostedService<RetryUnpublishedUpdatesWorker>();
@@ -132,12 +130,19 @@ protected override async Task ExecuteAsync(CancellationToken stoppingToken)
 {
     await foreach (var (message, destination) in publishUpdateChannel.ReadAllFromChannelAsync())
     {
+        message.StartANewActivity("Attempting to publish update");
+
         try
         {
             await messagingServicePublisher.PublishMessageAsync(message, destination);
         }
         catch (Exception ex)
         {
+            logger.LogError(
+                ex,
+                "{announcement}: Attempt to publish update to {publishDestination} destination was unsuccessful, writing to the database to try again later",
+                "FAILED", destination);
+
             using var scope = serviceScopeFactory.CreateScope();
 
             var unpublishedUpdateRepository = scope.ServiceProvider.GetService<IUnpublishedUpdateRepository>();
@@ -164,23 +169,30 @@ For the retry worker, here's that code
 // Shortened for brevity
 protected override async Task ExecuteAsync(CancellationToken stoppingToken)
 {
-    while (stoppingToken.IsCancellationRequested is false)
+    while (!stoppingToken.IsCancellationRequested)
     {
         using var scope = serviceScopeFactory.CreateScope();
 
-        var unpublishedUpdateRepository = scope.ServiceProvider.GetService<IUnpublishedUpdateRepository>();
+        var unpublishedUpdateRepository = scope.ServiceProvider.GetRequiredService<IUnpublishedUpdateRepository>();
 
-        var unpublishedUpdates = await unpublishedUpdateRepository!.RetrieveAllAsync();
+        var unpublishedUpdates = await unpublishedUpdateRepository.RetrieveAllAsync();
 
         unpublishedUpdates.ForEach(unpublishedUpdate =>
         {
             unpublishedUpdate.Retries++;
-            
-            var message = JsonSerializer.Deserialize<BaseMessage>(Base64UrlEncoder.DecodeBytes(unpublishedUpdate.EncodedUpdate));
+
+            var message = JsonSerializer.Deserialize<BaseMessage>(Base64UrlEncoder.DecodeBytes(unpublishedUpdate.EncodedUpdate))
+                       ?? throw new InvalidOperationException("message cannot be null");
+
+            message.StartANewActivity("Retrying to publish update");
 
             try
             {
-                messagingServicePublisher.PublishMessageAsync(message!, unpublishedUpdate.Destination);
+                messagingServicePublisher.PublishMessageAsync(message, unpublishedUpdate.Destination);
+
+                logger.LogInformation(
+                    "Worker => Unpublished update was published successfully to {destination} after {retries} retries",
+                    unpublishedUpdate.Destination, unpublishedUpdate.Retries);
 
                 unpublishedUpdateRepository.DeleteAsync(unpublishedUpdate);
             }
@@ -191,8 +203,8 @@ protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         });
 
         await unpublishedUpdateRepository.SaveChangesAsync();
-        
-        Thread.Sleep(10 * 60_000); // 10 minutes
+
+        Thread.Sleep(TimeSpan.FromMinutes(10));
     }
 }
 ```
@@ -209,7 +221,7 @@ The flow here is:
 Almost forgot, the `UnpublishedUpdateDbContext` is migrated every time the application starts up, NOT a good practice but makes things a little easier
 
 ```csharp
-await app.MigrateDatabaseAsync<UnpublishedUpdateDbContext>();
+await app.MigrateUnpublishedUpdatesManagementDatabaseAsync();
 ```
 
 ---

@@ -112,7 +112,7 @@ Here's a sample of an api scope, this ties in with api resources, and when a cli
 ```csharp
 public static List<ApiScope> ApiScopes => new()
 {
-    new ApiScope("SeelansTyresMvcBff.fullaccess")
+    new ApiScope("SeelansTyresWebBff.fullaccess")
 };
 ```
 
@@ -122,16 +122,16 @@ Here's the api resource that scope is tied to
 public static List<ApiResource> ApiResources => new()
 {
     new ApiResource(
-        name: "SeelansTyresMvcBff", 
+        name: "SeelansTyresWebBff", 
         displayName: "Seelan's Tyres Mvc Bff", 
         userClaims: new[] { ClaimTypes.Role })
     {
-        Scopes = { "SeelansTyresMvcBff.fullaccess" }
+        Scopes = { "SeelansTyresWebBff.fullaccess" }
     }
 };
 ```
 
-When a client requests `SeelansTyresMvcBff.fullaccess` as a scope, `SeelansTyresMvcBff` is the audience
+When a client requests `SeelansTyresWebBff.fullaccess` as a scope, `SeelansTyresWebBff` is the audience
 
 Here's a sample of a client's configuration
 
@@ -151,7 +151,7 @@ public static List<Client> Clients => new()
         AllowedScopes = 
         { 
             "openid", "profile", "role",
-            "SeelansTyresMvcBff.fullaccess",
+            "SeelansTyresWebBff.fullaccess",
             "CustomerService.createaccount",
             "CustomerService.retrievesinglebyemail",
             "CustomerService.resetpassword"
@@ -205,7 +205,7 @@ builder.Services.AddAuthentication(options =>
         
         options.GetClaimsFromUserInfoEndpoint = true;
 
-        options.Scope.Add("SeelansTyresMvcBff.fullaccess");
+        options.Scope.Add("SeelansTyresWebBff.fullaccess");
         options.Scope.Add("offline_access");
         options.Scope.Add("role");
 

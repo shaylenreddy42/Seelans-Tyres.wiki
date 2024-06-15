@@ -2,16 +2,16 @@
 
 ## How It's Configured
 
-For the Mvc Backend-For-Frontend, it has the following configuration
+For the Web Backend-For-Frontend, it has the following configuration
 
 ```csharp
-var authenticationScheme = "SeelansTyresMvcBffAuthenticationScheme";
+var authenticationScheme = "SeelansTyresWebBffAuthenticationScheme";
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(authenticationScheme, configure =>
     {
         configure.Authority = builder.Configuration["IdentityServer"];
-        configure.Audience = "SeelansTyresMvcBff";
+        configure.Audience = "SeelansTyresWebBff";
         configure.TokenValidationParameters.ValidTypes = new[] { "at+jwt" };
         configure.RequireHttpsMetadata = false;
     });
@@ -75,7 +75,7 @@ Here is the decoded payload from [jwt.io](https://jwt.io)
   "exp": 1680836830,
   "iss": "http://localhost:5005",
   "aud": [
-    "SeelansTyresMvcBff",
+    "SeelansTyresWebBff",
     "http://localhost:5005/resources"
   ],
   "client_id": "seelanstyresmvcfrontend",
@@ -88,7 +88,7 @@ Here is the decoded payload from [jwt.io](https://jwt.io)
   "scope": [
     "openid",
     "profile",
-    "SeelansTyresMvcBff.fullaccess",
+    "SeelansTyresWebBff.fullaccess",
     "role",
     "offline_access"
   ],
@@ -100,9 +100,9 @@ Here is the decoded payload from [jwt.io](https://jwt.io)
 
 The following values are of importance here:
 * `iss`: Issuer [`http://localhost:5005`] | The creator of the token
-* `aud`: Audience [`SeelansTyresMvcBff`] | The intended recipient of the token
+* `aud`: Audience [`SeelansTyresWebBff`] | The intended recipient of the token
 * `sub`: Subject [`6c79df9e-68c9-4c7d-6958-08db370cc84c`] | The id of the logged in user
-* `scope`: Scope [`SeelansTyresMvcBff.fullaccess`] | The granted permissions
+* `scope`: Scope [`SeelansTyresWebBff.fullaccess`] | The granted permissions
 
 ## Bringing In Some Context
 
@@ -131,7 +131,7 @@ builder.Services.AddAuthentication(options =>
         
         options.GetClaimsFromUserInfoEndpoint = true;
 
-        options.Scope.Add("SeelansTyresMvcBff.fullaccess");
+        options.Scope.Add("SeelansTyresWebBff.fullaccess");
         options.Scope.Add("offline_access");
         options.Scope.Add("role");
 
@@ -156,7 +156,7 @@ builder.Services.AddAuthentication(options =>
             "UpstreamPathTemplate": "/addressservice/api/customers/{customerId}/addresses",
             "UpstreamHttpMethod": [ "Get", "Post" ],
             "AuthenticationOptions": {
-                "AuthenticationProviderKey": "SeelansTyresMvcBffAuthenticationScheme"
+                "AuthenticationProviderKey": "SeelansTyresWebBffAuthenticationScheme"
             },
             "DelegatingHandlers": [
                 "AddressServiceDelegatingHandler"
@@ -169,18 +169,18 @@ builder.Services.AddAuthentication(options =>
 ## Bringing It All Together
 
 The Mvc Frontend client requests the following scopes:
-* `SeelansTyresMvcBff.fullaccess`
+* `SeelansTyresWebBff.fullaccess`
 * `offline_access`
 * `role`
 
 The `openid` and `profile` scopes are added by default
 
-Requesting `SeelansTyresMvcBff.fullaccess` adds `SeelansTyresMvcBff` as an audience and is reflected in the access token
+Requesting `SeelansTyresWebBff.fullaccess` adds `SeelansTyresWebBff` as an audience and is reflected in the access token
 
 ```json
 {
     "aud": [
-        "SeelansTyresMvcBff",
+        "SeelansTyresWebBff",
         "http://localhost:5005/resources" // ignore this
     ]
 }
@@ -193,17 +193,17 @@ The requested scopes are reflected in the access token too
     "scope": [
         "openid",
         "profile",
-        "SeelansTyresMvcBff.fullaccess",
+        "SeelansTyresWebBff.fullaccess",
         "role",
         "offline_access"
     ]
 }
 ```
 
-Looking at Ocelot's configured `AuthenticationOptions`, it has `SeelansTyresMvcBffAuthenticationScheme` as the `AuthenticationProviderKey` which must match the configuration in Program.cs and does
+Looking at Ocelot's configured `AuthenticationOptions`, it has `SeelansTyresWebBffAuthenticationScheme` as the `AuthenticationProviderKey` which must match the configuration in Program.cs and does
 
 ```csharp
-var authenticationScheme = "SeelansTyresMvcBffAuthenticationScheme";
+var authenticationScheme = "SeelansTyresWebBffAuthenticationScheme";
 ```
 
 Having it set like this does have the advantage of having many different types of authentication configured
@@ -229,7 +229,7 @@ The payload after being decoded
     "AddressService",
     "http://localhost:5005/resources"
   ],
-  "client_id": "seelanstyresmvcbfftodownstream",
+  "client_id": "seelanstyreswebbfftodownstream",
   "sub": "6c79df9e-68c9-4c7d-6958-08db370cc84c",
   "auth_time": 1680833266,
   "idp": "local",
@@ -272,14 +272,14 @@ Downstream: [Forwarded] GET `http://localhost:5011/api/customers/00000000-0000-0
 
 sequenceDiagram
     participant mvc as Mvc Frontend
-    participant mvcbff as Mvc Backend-For-Frontend
+    participant webbff as Web Backend-For-Frontend
     participant addressservice as Address Service
-    mvc ->> mvcbff: Makes GET request
-    mvcbff ->> mvcbff: Validates the access token
-    mvcbff ->> addressservice: Forwards GET request downstream
+    mvc ->> webbff: Makes GET request
+    webbff ->> webbff: Validates the access token
+    webbff ->> addressservice: Forwards GET request downstream
     addressservice ->> addressservice: Validates the access token
-    addressservice -->> mvcbff: 200 OK
-    mvcbff -->> mvc: 200 OK
+    addressservice -->> webbff: 200 OK
+    webbff -->> mvc: 200 OK
 
 ```
 

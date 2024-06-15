@@ -21,7 +21,7 @@ Here's a sample of its usage in the health checks ui
     "Host": "localhost",
     "Applications": {
         "Mvc": "http://$(Host):5001",
-        "MvcBff": "http://$(Host):5050",
+        "WebBff": "http://$(Host):5050",
         "AddressService": "http://$(Host):5011",
         "AddressWorker": "http://$(Host):5021",
         "IdentityService": "http://$(Host):5005",
@@ -40,7 +40,7 @@ This is how the configured values would look like when retrieved from configurat
 {
     "Applications": {
         "Mvc": "http://localhost:5001",
-        "MvcBff": "http://localhost:5050",
+        "WebBff": "http://localhost:5050",
         "AddressService": "http://localhost:5011",
         "AddressWorker": "http://localhost:5021",
         "IdentityService": "http://localhost:5005",
@@ -59,7 +59,7 @@ App settings will then be configured like this
 {
     "Applications": {
         "Mvc": "http://host.docker.internal:5001",
-        "MvcBff": "http://host.docker.internal:5050",
+        "WebBff": "http://host.docker.internal:5050",
         "AddressService": "http://host.docker.internal:5011",
         "AddressWorker": "http://host.docker.internal:5021",
         "IdentityService": "http://host.docker.internal:5005",

@@ -34,7 +34,7 @@ object[,] validationArray =
 
 Once the validation is completed, a new access token is created and issued to the client
 
-## IdentityServer4 Config for the MvcBff Client
+## IdentityServer4 Config for the WebBff Client
 
 The client is only allowed to use the token exchange grant type / flow
 
@@ -43,9 +43,9 @@ public static List<Client> Clients => new()
 {
     new Client
     {
-        ClientId = Configuration!["Clients:SeelansTyresMvcBffClient:ClientId"],
+        ClientId = Configuration!["Clients:SeelansTyresWebBffClient:ClientId"],
         ClientName = "Seelan's Tyres Mvc Bff to Downstream",
-        ClientSecrets = { new Secret(Configuration!["Clients:SeelansTyresMvcBffClient:ClientSecret"].Sha256()) },
+        ClientSecrets = { new Secret(Configuration!["Clients:SeelansTyresWebBffClient:ClientSecret"].Sha256()) },
         AllowedGrantTypes = { "urn:ietf:params:oauth:grant-type:token-exchange" },
         AllowedScopes =
         {
@@ -72,7 +72,7 @@ builder.Services.AddHttpClient<ITokenExchangeService, TokenExchangeService>(clie
     .AddCommonResiliencyPolicies<TokenExchangeService>(builder.Services);
 ```
 
-The full implementation is [here](https://github.com/ShaylenReddy42/Seelans-Tyres/blob/master/src/Gateways/MvcBffSolution/SeelansTyres.Gateways.MvcBff/Services/TokenExchangeService.cs)
+The full implementation is [here](https://github.com/ShaylenReddy42/Seelans-Tyres/blob/master/src/Gateways/WebBffSolution/SeelansTyres.Gateways.WebBff/Services/TokenExchangeService.cs)
 
 After extracting the incoming access token and getting the discovery document from IdentityServer4, the token exchange request is formed and sent
 
@@ -119,7 +119,7 @@ Let's bring it back for context
             "UpstreamPathTemplate": "/addressservice/api/customers/{customerId}/addresses",
             "UpstreamHttpMethod": [ "Get", "Post" ],
             "AuthenticationOptions": {
-                "AuthenticationProviderKey": "SeelansTyresMvcBffAuthenticationScheme"
+                "AuthenticationProviderKey": "SeelansTyresWebBffAuthenticationScheme"
             },
             "DelegatingHandlers": [
                 "AddressServiceDelegatingHandler"
@@ -131,7 +131,7 @@ Let's bring it back for context
 
 The responsibility of a delegating handler is to intercept an outgoing request before it's sent in order to add extra logic prior
 
-In this example, the `AddressServiceDelegatingHandler` is used and it's full implementation is [here](https://github.com/ShaylenReddy42/Seelans-Tyres/blob/master/src/Gateways/MvcBffSolution/SeelansTyres.Gateways.MvcBff/DelegatingHandlers/AddressServiceDelegatingHandler.cs) and has just a few lines of code to indicate which additional api scopes to request in the token exchange and basically, to just invoke the token exchange service
+In this example, the `AddressServiceDelegatingHandler` is used and it's full implementation is [here](https://github.com/ShaylenReddy42/Seelans-Tyres/blob/master/src/Gateways/WebBffSolution/SeelansTyres.Gateways.WebBff/DelegatingHandlers/AddressServiceDelegatingHandler.cs) and has just a few lines of code to indicate which additional api scopes to request in the token exchange and basically, to just invoke the token exchange service
 
 ```csharp
 var additionalScopes = "AddressService.fullaccess";
@@ -172,17 +172,17 @@ Downstream: [Forwarded] GET `http://localhost:5011/api/customers/00000000-0000-0
 
 sequenceDiagram
     participant mvc as Mvc Frontend
-    participant mvcbff as Mvc Backend-For-Frontend
+    participant webbff as Web Backend-For-Frontend
     participant identityservice as Identity Service
     participant addressservice as Address Service
-    mvc ->> mvcbff: Makes GET request
-    mvcbff ->> mvcbff: Extracts incoming access token
-    mvcbff ->> identityservice: Makes token exchange request
+    mvc ->> webbff: Makes GET request
+    webbff ->> webbff: Extracts incoming access token
+    webbff ->> identityservice: Makes token exchange request
     identityservice ->> identityservice: Validates the request
-    identityservice -->> mvcbff: Issues new access token with 'AddressService' as audience
-    mvcbff ->> addressservice: Forwards GET request downstream
-    addressservice -->> mvcbff: 200 OK
-    mvcbff -->> mvc: 200 OK
+    identityservice -->> webbff: Issues new access token with 'AddressService' as audience
+    webbff ->> addressservice: Forwards GET request downstream
+    addressservice -->> webbff: 200 OK
+    webbff -->> mvc: 200 OK
 
 ```
 

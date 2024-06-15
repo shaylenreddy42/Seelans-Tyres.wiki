@@ -100,7 +100,7 @@ One thing I wished was the case with the health checks ui is that it did the che
 sequenceDiagram
     participant healthchecksui as Health Checks UI
     participant mvc as Mvc Frontend
-    participant mvcbff as Mvc Backend-For-Frontend
+    participant webbff as Web Backend-For-Frontend
     participant addressservice as Address Service
     participant addressworker as Address Worker
     participant identityservice as Identity Service
@@ -110,8 +110,8 @@ sequenceDiagram
     loop Every 30 seconds
         healthchecksui ->> mvc: /health/liveness
         mvc -->> healthchecksui: 200 OK 
-        healthchecksui ->> mvcbff: /health/liveness
-        mvcbff -->> healthchecksui: 200 OK 
+        healthchecksui ->> webbff: /health/liveness
+        webbff -->> healthchecksui: 200 OK 
         healthchecksui ->> addressservice: /health/liveness
         addressservice -->> healthchecksui: 200 OK 
         healthchecksui ->> addressworker: /health/liveness
@@ -126,8 +126,8 @@ sequenceDiagram
         tyresservice -->> healthchecksui: 200 OK 
         healthchecksui ->> mvc: /health
         mvc -->> healthchecksui: 200 OK 
-        healthchecksui ->> mvcbff: /health
-        mvcbff -->> healthchecksui: 200 OK 
+        healthchecksui ->> webbff: /health
+        webbff -->> healthchecksui: 200 OK 
         healthchecksui ->> addressservice: /health
         addressservice -->> healthchecksui: 200 OK 
         healthchecksui ->> addressworker: /health

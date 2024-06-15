@@ -1,4 +1,4 @@
-# Mvc Backend-For-Frontend
+# Web Backend-For-Frontend
 
 ## Purpose
 
@@ -9,7 +9,7 @@ Acts as an API gateway to access downstream microservices
 ```mermaid
 
 mindmap
-    (Mvc Backend for Frontend)
+    (Web Backend for Frontend)
         [Mandatory]
             Address Service | Degraded
             Identity Service | Unhealthy

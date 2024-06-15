@@ -16,7 +16,7 @@ This wiki also utilizes [Mermaid Diagrams](https://mermaid.js.org/intro/) where 
 | SeelansTyres.Frontends.HealthChecksUI           | ASP.NET Core Empty                           | net8.0 | 5000 |
 | SeelansTyres.Frontends.Mvc                      | ASP.NET Core Web App (Model-View-Controller) | net8.0 | 5001 |
 | SeelansTyres.FunctionApps.SystemDegradedToggler | Azure Functions                              | net8.0 | 7071 |
-| SeelansTyres.Gateways.MvcBff                    | ASP.NET Core Empty                           | net8.0 | 7050 |
+| SeelansTyres.Gateways.WebBff                    | ASP.NET Core Empty                           | net8.0 | 7050 |
 | SeelansTyres.Libraries.Shared                   | Class Library                                | net6.0 | N/A  |
 | ShaylenReddy42.UnpublishedUpdatesManagement     | Class Library                                | net6.0 | N/A  |
 | SeelansTyres.Data.AddressData                   | Class Library                                | net8.0 | N/A  |

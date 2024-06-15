@@ -12,7 +12,7 @@ mindmap
     (Mvc Frontend)
         [Mandatory]
             Identity Service | Unhealthy
-            Mvc Backend for Frontend | Unhealthy
+            Web Backend for Frontend | Unhealthy
         [Optional]
             Elasticsearch | Degraded
             Redis | Unhealthy
@@ -29,7 +29,7 @@ mindmap
 
 * Identity Service: Used to authenticate users to the website
   * Health status when down: Unhealthy
-* Mvc Backend-For-Frontend: The API gateway that provides the entrypoint into the downstream microservices
+* Web Backend-For-Frontend: The API gateway that provides the entrypoint into the downstream microservices
   * Health status when down: Unhealthy
 
 ### Optional

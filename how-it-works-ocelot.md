@@ -2,7 +2,7 @@
 
 Ocelot ??
 
-The MvcBff 😂
+The WebBff 😂
 
 Ocelot is the API gateway behind it
 
@@ -84,7 +84,7 @@ Here's a sample route that's been configured [after substitution]
             "UpstreamPathTemplate": "/addressservice/api/customers/{customerId}/addresses",
             "UpstreamHttpMethod": [ "Get", "Post" ],
             "AuthenticationOptions": {
-                "AuthenticationProviderKey": "SeelansTyresMvcBffAuthenticationScheme"
+                "AuthenticationProviderKey": "SeelansTyresWebBffAuthenticationScheme"
             },
             "DelegatingHandlers": [
                 "AddressServiceDelegatingHandler"
@@ -114,11 +114,11 @@ Downstream: [Forwarded] GET `http://localhost:5011/api/customers/00000000-0000-0
 
 sequenceDiagram
     participant mvc as Mvc Frontend
-    participant mvcbff as Mvc Backend-For-Frontend
+    participant webbff as Web Backend-For-Frontend
     participant addressservice as Address Service
-    mvc ->> mvcbff: Makes GET request
-    mvcbff ->> addressservice: Forwards downstream
-    addressservice -->> mvcbff: 200 OK
-    mvcbff -->> mvc: 200 OK
+    mvc ->> webbff: Makes GET request
+    webbff ->> addressservice: Forwards downstream
+    addressservice -->> webbff: 200 OK
+    webbff -->> mvc: 200 OK
 
 ```

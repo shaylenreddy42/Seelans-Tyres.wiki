@@ -38,6 +38,6 @@ Here's a list of all of my imported pipelines
 
 And finally, the variable group used in the release pipeline to dev for the Seelan's Tyres project
 
-<img src="images/azure-devops/seelanstyres-dev-variable-group.png">
+<img src="images/azure-devops/seelanstyres-dev-variable-group.jpeg">
 
 Though my email address is treated like a secret here, it ain't much of a secret now if you look hard enough 😂
